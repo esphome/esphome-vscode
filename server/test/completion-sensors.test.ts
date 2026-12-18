@@ -14,6 +14,6 @@ sensor:
   - platform: sgp4x
     `,
     );
-    testCompletionHaveLabels(result, ["id", "voc", "compensation"]);
+    testCompletionHaveLabels(result, ["id", "compensation", "store_baseline"]);
   });
 });

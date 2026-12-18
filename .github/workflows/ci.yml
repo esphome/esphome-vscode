@@ -50,6 +50,14 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      # Downloads the schema that server/test/schema-version.ts names.
+      - name: Find the latest ESPHome release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="$(gh api repos/esphome/esphome/releases/latest --jq .tag_name)"
+          echo "Testing against the ESPHome $version schema" >> "$GITHUB_STEP_SUMMARY"
+          echo "ESPHOME_SCHEMA_VERSION=$version" >> "$GITHUB_ENV"
+
+      # Downloads the schema of that release.
       - name: Run the server tests
         run: npm run tests --workspace server
