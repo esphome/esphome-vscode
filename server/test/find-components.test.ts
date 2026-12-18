@@ -4,6 +4,7 @@ import { ESPHomeDocuments } from "../src/esphome-document";
 import { TextBuffer } from "../src/utils/text-buffer";
 import { getTextDoc } from "./sample-esphome-yaml";
 import { setVersion } from "../src/connection-source";
+import { TEST_SCHEMA_VERSION } from "./schema-version";
 import { coreSchema } from "../src/editor-shims";
 
 const documents = new ESPHomeDocuments(coreSchema);
@@ -16,7 +17,7 @@ const getESPHomeDoc = (yamlString: string) => {
 
 describe("findComponents", () => {
   before(async function () {
-    setVersion("dev");
+    setVersion(TEST_SCHEMA_VERSION);
   });
   it("root component single id", async () => {
     const result = await getESPHomeDoc(`

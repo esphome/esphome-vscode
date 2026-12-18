@@ -6,10 +6,11 @@ import {
   testCompletionHaveLabels,
 } from "./shared";
 import { setVersion } from "../src/connection-source";
+import { TEST_SCHEMA_VERSION } from "./schema-version";
 
 describe("complete", () => {
   before(async function () {
-    setVersion("dev");
+    setVersion(TEST_SCHEMA_VERSION);
   });
 
   it("empty file lists esphome, wifi and others", async () => {
@@ -113,11 +114,11 @@ esphome:
     `,
       { line: 3, character: 4 },
     );
-    expect(result).to.be.lengthOf(2);
-    testCompletionHaveLabels(result, ["version"]);
+    testCompletionHaveLabels(result, ["version", "on_update"]);
+    testCompletionDoesNotHaveLabels(result, ["name"]);
   });
 
-  it("esphome project props, full project dict, no suggestions", async () => {
+  it("esphome project props, full project dict, no repeated suggestions", async () => {
     const result = await getCompletionsFor(
       `
 esphome:
@@ -131,7 +132,7 @@ esphome:
         character: 4,
       },
     );
-    assert(result.length === 0, "expected 0 results");
+    testCompletionDoesNotHaveLabels(result, ["name", "version", "on_update"]);
   });
 
   it("trigger with optional props and empty data", async () => {
@@ -183,7 +184,6 @@ esphome:
       "repeat",
       "while",
     ]);
-    expect(result).to.be.lengthOf(6);
   });
 
   it("trigger with prop and then", async () => {

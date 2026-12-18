@@ -2,10 +2,11 @@ import "mocha";
 import { expect } from "chai";
 import { getCompletionsFor, testCompletionHaveLabels } from "./shared";
 import { setVersion } from "../src/connection-source";
+import { TEST_SCHEMA_VERSION } from "./schema-version";
 
 describe("typed schema", () => {
   before(async function () {
-    setVersion("dev");
+    setVersion(TEST_SCHEMA_VERSION);
   });
   it("ask type only", async () => {
     const result = await getCompletionsFor(
