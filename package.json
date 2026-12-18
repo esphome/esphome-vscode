@@ -99,10 +99,10 @@
   "devDependencies": {
     "@types/mocha": "^10.0.10",
     "@types/node": "^22.16.3",
-    "@types/vscode": "^1.109.0",
-    "@typescript-eslint/eslint-plugin": "^8.56.1",
+    "@types/vscode": "^1.150.0",
+    "@typescript-eslint/eslint-plugin": "^8.76.0",
     "@typescript-eslint/parser": "^8.56.1",
-    "eslint": "^10.0.2",
+    "eslint": "^10.17.0",
     "merge-options": "^3.0.4",
     "mocha": "^11.7.5",
     "node-ts": "^5.1.2",
@@ -112,7 +112,7 @@
     "ts-node-dev": "^2.0.0",
     "typescript": "^5.9.3",
     "vscode-test": "^1.6.1",
-    "webpack": "^5.105.2",
+    "webpack": "^5.113.0",
     "webpack-cli": "^4.9.1"
   },
   "mocha": {
@@ -120,6 +120,6 @@
     "require": "ts-node/register"
   },
   "dependencies": {
-    "prettier": "^3.8.1"
+    "prettier": "^3.10.3"
   }
 }
