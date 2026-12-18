@@ -7,13 +7,14 @@ import { isMap } from "yaml";
 import { HoverHandler } from "../src/hover-handler";
 import { MarkupContent } from "vscode-languageserver-types";
 import { setVersion } from "../src/connection-source";
+import { TEST_SCHEMA_VERSION } from "./schema-version";
 import { coreSchema } from "../src/editor-shims";
 
 const documents = new ESPHomeDocuments(coreSchema);
 
 describe("custom tags", () => {
   before(async function () {
-    setVersion("dev");
+    setVersion(TEST_SCHEMA_VERSION);
   });
   it("parse secrets", async () => {
     const yaml = `

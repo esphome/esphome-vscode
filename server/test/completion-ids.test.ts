@@ -1,10 +1,11 @@
 import "mocha";
 import { getCompletionsFor, testCompletionHaveLabels } from "./shared";
 import { setVersion } from "../src/connection-source";
+import { TEST_SCHEMA_VERSION } from "./schema-version";
 
 describe("complete_ids", () => {
   before(async function () {
-    setVersion("dev");
+    setVersion(TEST_SCHEMA_VERSION);
   });
 
   it("i2c_ids", async () => {

@@ -6,10 +6,11 @@ import {
   testCompletionHaveLabels,
 } from "./shared";
 import { setVersion } from "../src/connection-source";
+import { TEST_SCHEMA_VERSION } from "./schema-version";
 
 describe("complete", () => {
   before(async function () {
-    setVersion("dev");
+    setVersion(TEST_SCHEMA_VERSION);
   });
 
   it("empty file lists esphome, wifi and others", async () => {

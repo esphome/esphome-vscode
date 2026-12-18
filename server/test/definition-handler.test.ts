@@ -5,6 +5,7 @@ import { TextBuffer } from "../src/utils/text-buffer";
 import { getTextDoc } from "./sample-esphome-yaml";
 import { DefinitionHandler } from "../src/definition-handler";
 import { setVersion } from "../src/connection-source";
+import { TEST_SCHEMA_VERSION } from "./schema-version";
 import { coreSchema } from "../src/editor-shims";
 import { TextDocument } from "vscode-languageserver-textdocument";
 
@@ -23,7 +24,7 @@ const loadYaml = (yamlString: string): string => {
 
 describe("DefinitionHandler", () => {
   before(async function () {
-    setVersion("dev");
+    setVersion(TEST_SCHEMA_VERSION);
   });
 
   it("light.toggle id reference resolves to light id definition with maybe id", async () => {
