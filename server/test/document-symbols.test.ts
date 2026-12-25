@@ -189,6 +189,23 @@ describe("Document Symbols", () => {
     const pinSymbol = sensorItem?.children?.find(s => s.name === "pin");
     assert.equal(pinSymbol?.kind, SymbolKind.Interface);
   });
+
+  it("should handle non-string scalar map keys", () => {
+    const symbols = getSymbols(`
+      substitutions:
+        1: "one"
+        true: "enabled"
+        null: "empty"
+      esphome:
+        name: test_device
+    `);
+    assert.lengthOf(symbols, 2);
+
+    const substitutions = symbols.find(s => s.name === "substitutions");
+    assert.exists(substitutions);
+    const childNames = substitutions!.children!.map(c => c.name);
+    assert.deepEqual(childNames, ["1", "true", "null"]);
+  });
 });
 
 // HELPERS
