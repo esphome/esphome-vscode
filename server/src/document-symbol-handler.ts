@@ -33,7 +33,7 @@ export class DocumentSymbolHandler {
             return this.parseNode(doc, doc.yaml.contents);
 
         } catch (error) {
-            console.error(`Failed to get document symbols for ${uri}:`, error);
+            console.error(`Failed to get document symbols for ${uri}: ${error}`);
         }
 
         return [];
@@ -84,7 +84,7 @@ export class DocumentSymbolHandler {
             return null;
         }
 
-        const name = pair.key.value as string;
+        const name = String(pair.key.value);
         let kind: SymbolKind = this.getSymbolKind(name, valueNode);
         let detail = "";
         let children: DocumentSymbol[] = [];
